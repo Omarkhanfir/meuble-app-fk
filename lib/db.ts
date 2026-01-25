@@ -1,7 +1,17 @@
 import { PrismaClient } from "@prisma/client"
 
-const globalForPrisma = global as unknown as { prisma: PrismaClient }
+const prismaClientSingleton = () => {
+  return new PrismaClient({
+    datasources: {
+      db: {
+        url: process.env.DATABASE_URL,
+      },
+    },
+  })
+}
 
-export const db = globalForPrisma.prisma || new PrismaClient()
+const globalForPrisma = global as unknown as { prisma: ReturnType<typeof prismaClientSingleton> }
+
+export const db = globalForPrisma.prisma ?? prismaClientSingleton()
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = db
