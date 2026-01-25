@@ -11,6 +11,13 @@ const isProtectedRoute = createRouteMatcher(['/admin(.*)'])
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId, sessionClaims } = await auth()
+  // Add this after the auth() call, before isProtectedRoute check
+  const isSignInRoute = req.nextUrl.pathname === '/sign-in' || 
+                     req.nextUrl.pathname.startsWith('/sign-in/')
+
+  if (isSignInRoute) {
+    return NextResponse.next()
+  }
 
   // 1. If trying to access admin and not logged in, Clerk handles redirect to sign-in
   if (isProtectedRoute(req)) {
