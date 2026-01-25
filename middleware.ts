@@ -8,9 +8,20 @@ const ALLOWED_EMAILS = [
 ]
 
 const isProtectedRoute = createRouteMatcher(['/admin(.*)'])
+const isPublicRoute = createRouteMatcher([
+  '/', 
+  '/sign-in(.*)', 
+  '/sign-up(.*)',
+  '/api/webhooks/clerk'
+])
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId, sessionClaims } = await auth()
+
+  // Bypass middleware for public routes
+  if (isPublicRoute(req)) {
+    return NextResponse.next()
+  }
 
   if (isProtectedRoute(req)) {
     // First check if user is logged in
