@@ -12,23 +12,9 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: 'Meuble Faical Khanfir - Luxury Furniture Catalog',
   description: 'Discover our exclusive collection of luxury furniture. Premium quality pieces crafted for elegance and sophistication.',
-  generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: '/fk-logo.jpg',
+    apple: '/fk-logo.jpg',
   },
 }
 
